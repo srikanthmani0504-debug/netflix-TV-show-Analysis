@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Netflix EDA</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111;
+            color: white;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e50914;
+            padding: 20px;
+        }
+
+        .filter-box {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            padding: 30px;
+        }
+
+        .card {
+            background: #222;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        select, button {
+            padding: 10px;
+            border-radius: 8px;
+            margin: 5px;
+        }
+
+        button {
+            background: #22c55e;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Netflix Data Analysis Dashboard</h1>
+
+    <!-- 🔥 FILTER TOP -->
+    <div class="filter-box">
+        <form method="POST">
+
+            <select name="type">
+                <option>All</option>
+                <option>Movie</option>
+                <option>TV Show</option>
+            </select>
+
+            <select name="year">
+                <option>All</option>
+                {% for y in years %}
+                    <option>{{y}}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Apply Filter</button>
+
+        </form>
+    </div>
+
+    <!-- 🔥 GRAPHS -->
+    <div class="container">
+
+        <div class="card">
+            <h2>Content Growth</h2>
+            <img src="{{ url_for('static', filename='graph1.png') }}">
+        </div>
+
+        <div class="card">
+            <h2>Movies vs TV Shows</h2>
+            <img src="{{ url_for('static', filename='graph2.png') }}">
+        </div>
+
+        <div class="card">
+            <h2>Top Countries</h2>
+            <img src="{{ url_for('static', filename='graph3.png') }}">
+        </div>
+
+    </div>
+
+</body>
+</html>
